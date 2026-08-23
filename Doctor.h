@@ -7,17 +7,12 @@
 class Doctor : public Staff
 {
 private:
-    char *specialization;
+    std::string specialization;
 public:
-    Doctor(char *name, Department &dep, char *specialization);
-    Doctor(const Doctor &other);
-    Doctor(Doctor &&other);
-    ~Doctor();
-    const Doctor &operator=(const Doctor &other);
-    const Doctor &operator=(Doctor &&other);
+    Doctor(const std::string &name, Department &dep, const std::string &specialization);
 
-    const char *getSpecialization() const;
-    bool setSpecialization(char *specialization);
+    const std::string getSpecialization() const;
+    bool setSpecialization(const std::string &specialization);
 
     virtual void toOs(std::ostream &os) const;
 };

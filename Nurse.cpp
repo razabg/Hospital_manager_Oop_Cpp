@@ -1,6 +1,6 @@
 #include "Nurse.h"
 
-Nurse::Nurse(char *name, Department &dep, int years) : Staff(name,dep)
+Nurse::Nurse(const std::string &name, Department &dep, int years) : Staff(name, dep)
 {
     setYearsOfExperience(years);
 }

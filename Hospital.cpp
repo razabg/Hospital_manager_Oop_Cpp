@@ -1,69 +1,23 @@
-#include "hospital.h"
+#include "Hospital.h"
 #include "Department.h"
-#include <cstring>
+#include "Nurse.h"
+#include "Doctor.h"
+#include "Surgeon.h"
+#include "ResearcherDoctor.h"
+#include "Researcher.h"
+#include "Article.h"
+#include "Visit.h"
+#include "CheckupVisit.h"
+#include "SurgeryVisit.h"
 
-Hospital::Hospital(char *name) : name(nullptr), depList(nullptr), depCount(0), capacity(0)
+Hospital::Hospital(const std::string &name, const std::string &instituteName) : institute(instituteName)
 {
     setName(name);
 }
 
-Hospital::Hospital(const Hospital &other) : name(nullptr), depList(nullptr), depCount(0), capacity(0)
-{
-    *this = other;
-}
-
-Hospital::Hospital(Hospital &&other) : name(nullptr), depList(nullptr), depCount(0), capacity(0)
-{
-    *this = std::move(other);
-}
-
-Hospital::~Hospital()
-{
-    delete [] name;
-    delete [] depList;
-}
-
-const Hospital &Hospital::operator=(const Hospital &other)
-{
-    if (this != &other)
-    {
-        setName(other.name);
-
-        delete [] depList;
-        depList = other.capacity ? new Department*[other.capacity] : nullptr;
-        capacity = other.capacity;
-        depCount = other.depCount;
-        for (unsigned i = 0; i < depCount; ++i)
-        {
-            depList[i] = other.depList[i];
-        }
-    }
-
-    return *this;
-}
-
-const Hospital &Hospital::operator=(Hospital &&other)
-{
-    if (this != &other)
-    {
-        delete [] name;
-        name = other.name;
-        other.name = nullptr;
-
-        delete [] depList;
-        depList = other.depList;
-        depCount = other.depCount;
-        capacity = other.capacity;
-
-        other.depList = nullptr;
-    }
-
-    return *this;
-}
-
 void Hospital::toOs(std::ostream &os) const
 {
-    os << name << " (" << depCount << " departments)";
+    os << name << " (" << departments.size() << " departments)";
 }
 
 std::ostream &operator<<(std::ostream &os, const Hospital &hosp)
@@ -72,18 +26,16 @@ std::ostream &operator<<(std::ostream &os, const Hospital &hosp)
     return os;
 }
 
-const char *Hospital::getName() const
+const std::string Hospital::getName() const
 {
     return name;
 }
 
-bool Hospital::setName(char *name)
+bool Hospital::setName(const std::string &name)
 {
-    int len = strlen(name);
-    if (len > 0 && len < 25)
+    if (name.length() > 0 && name.length() < 25)
     {
-        delete [] this->name;
-        this->name = strdup(name);
+        this->name = name;
         return true;
     }
 
@@ -92,39 +44,195 @@ bool Hospital::setName(char *name)
 
 unsigned Hospital::getDepartmentCount() const
 {
-    return depCount;
+    return departments.size();
 }
 
 Department *Hospital::getDepartmentAt(unsigned index) const
 {
-    if (index >= depCount)
+    if (index >= departments.size())
     {
         return nullptr;
     }
 
-    return depList[index];
+    return departments[index];
 }
 
-bool Hospital::addDepartment(Department *dep)
+bool Hospital::addDepartment(const std::string &name)
 {
+    departments.push_back(new Department(name));
+    return true;
+}
+
+bool Hospital::addNurse(unsigned departmentIndex, const std::string &name, int years)
+{
+    Department *dep = getDepartmentAt(departmentIndex);
     if (!dep)
     {
         return false;
     }
 
-    if (depCount == capacity)
+    return dep->addStaff(new Nurse(name, *dep, years));
+}
+
+bool Hospital::addDoctor(unsigned departmentIndex, const std::string &name, const std::string &specialization)
+{
+    Department *dep = getDepartmentAt(departmentIndex);
+    if (!dep)
     {
-        unsigned newCapacity = capacity == 0 ? 4 : capacity * 2;
-        Department **newList = new Department*[newCapacity];
-        for (unsigned i = 0; i < depCount; ++i)
-        {
-            newList[i] = depList[i];
-        }
-        delete [] depList;
-        depList = newList;
-        capacity = newCapacity;
+        return false;
     }
 
-    depList[depCount++] = dep;
+    return dep->addStaff(new Doctor(name, *dep, specialization));
+}
+
+bool Hospital::addSurgeon(unsigned departmentIndex, const std::string &name, const std::string &specialization,
+                           unsigned numberOfSurgeries)
+{
+    Department *dep = getDepartmentAt(departmentIndex);
+    if (!dep)
+    {
+        return false;
+    }
+
+    return dep->addStaff(new Surgeon(name, *dep, specialization, numberOfSurgeries));
+}
+
+bool Hospital::addResearcherDoctor(unsigned departmentIndex, const std::string &name, const std::string &specialization)
+{
+    Department *dep = getDepartmentAt(departmentIndex);
+    if (!dep)
+    {
+        return false;
+    }
+
+    ResearcherDoctor *researcherDoctor = new ResearcherDoctor(name, *dep, specialization);
+    dep->addStaff(researcherDoctor);
+    return institute.addResearcher(researcherDoctor);
+}
+
+unsigned Hospital::getPatientCount() const
+{
+    return patients.size();
+}
+
+Patient *Hospital::getPatientAt(unsigned index) const
+{
+    if (index >= patients.size())
+    {
+        return nullptr;
+    }
+
+    return patients[index];
+}
+
+Patient *Hospital::findPatientById(const std::string &idNumber) const
+{
+    for (unsigned i = 0; i < patients.size(); ++i)
+    {
+        if (patients[i]->getIdNumber() == idNumber)
+        {
+            return patients[i];
+        }
+    }
+
+    return nullptr;
+}
+
+bool Hospital::addPatient(const std::string &name, const std::string &idNumber, int birthYear, Gender gender)
+{
+    if (findPatientById(idNumber))
+    {
+        return false;
+    }
+
+    patients.push_back(new Patient(name, idNumber, birthYear, gender));
+    return true;
+}
+
+unsigned Hospital::getVisitCount() const
+{
+    return visits.size();
+}
+
+Visit *Hospital::getVisitAt(unsigned index) const
+{
+    if (index >= visits.size())
+    {
+        return nullptr;
+    }
+
+    return visits[index];
+}
+
+bool Hospital::addCheckupVisit(const std::string &date, const std::string &patientId, unsigned departmentIndex,
+                                unsigned staffIndex)
+{
+    Patient *patient = findPatientById(patientId);
+    Department *dep = getDepartmentAt(departmentIndex);
+    if (!patient || !dep)
+    {
+        return false;
+    }
+
+    Staff *mainStaff = dep->getStaffAt(staffIndex);
+    if (!mainStaff)
+    {
+        return false;
+    }
+
+    visits.push_back(new CheckupVisit(date, patient, dep, mainStaff));
+    return true;
+}
+
+bool Hospital::addSurgeryVisit(const std::string &date, const std::string &patientId, unsigned departmentIndex,
+                                unsigned staffIndex, int operatingRoomNumber, bool fasting)
+{
+    Patient *patient = findPatientById(patientId);
+    Department *dep = getDepartmentAt(departmentIndex);
+    if (!patient || !dep)
+    {
+        return false;
+    }
+
+    Staff *mainStaff = dep->getStaffAt(staffIndex);
+    if (!mainStaff)
+    {
+        return false;
+    }
+
+    visits.push_back(new SurgeryVisit(date, patient, dep, mainStaff, operatingRoomNumber, fasting));
+    return true;
+}
+
+const std::string Hospital::getInstituteName() const
+{
+    return institute.getName();
+}
+
+unsigned Hospital::getResearcherCount() const
+{
+    return institute.getResearcherCount();
+}
+
+Researcher *Hospital::getResearcherAt(unsigned index) const
+{
+    return institute.getResearcherAt(index);
+}
+
+bool Hospital::addResearcher(const std::string &name)
+{
+    return institute.addResearcher(new Researcher(name));
+}
+
+bool Hospital::addArticleToResearcher(unsigned researcherIndex, const std::string &title, const std::string &magazineName,
+                                       const std::string &publicationDate)
+{
+    Researcher *researcher = institute.getResearcherAt(researcherIndex);
+    if (!researcher)
+    {
+        return false;
+    }
+
+    *researcher += Article(title, magazineName, publicationDate);
     return true;
 }

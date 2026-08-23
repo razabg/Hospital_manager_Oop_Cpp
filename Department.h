@@ -2,30 +2,26 @@
 #define __DEPARTMENT_H
 
 #include <ostream>
+#include <string>
+#include <vector>
 
 class Staff;
 
 class Department
 {
 protected:
-    char *name;
-    Staff **staffList;
-    unsigned staffCount;
-    unsigned capacity;
+    std::string name;
+    std::vector<Staff*>staffList;
+    
 
 public:
-    Department(char *name);
-    Department(const Department &other);
-    Department(Department &&other);
-    virtual ~Department();
-    const Department &operator=(const Department &other);
-    const Department &operator=(Department &&other);
+    Department(const std::string &name);
 
     friend std::ostream &operator<<(std::ostream &os, const Department &dep);
     virtual void toOs(std::ostream &os) const;
 
-    const char *getName() const;
-    bool setName(char *name);
+    const std::string getName() const;
+    bool setName(const std::string &name);
 
     unsigned getStaffCount() const;
     Staff *getStaffAt(unsigned index) const;

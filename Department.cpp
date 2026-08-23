@@ -1,68 +1,14 @@
 #include "Department.h"
-#include <cstring>
 
-Department::Department(char *name) : name(nullptr), staffList(nullptr), staffCount(0), capacity(0)
+Department::Department(const std::string &name)
 {
     setName(name);
 }
 
-Department::Department(const Department &other) : name(nullptr), staffList(nullptr), staffCount(0), capacity(0)
-{
-    *this = other;
-}
-
-Department::Department(Department &&other) : name(nullptr), staffList(nullptr), staffCount(0), capacity(0)
-{
-    *this = std::move(other);
-}
-
-Department::~Department()
-{
-    delete [] name;
-    delete [] staffList;
-}
-
-const Department &Department::operator=(const Department &other)
-{
-    if (this != &other)
-    {
-        setName(other.name);
-
-        delete [] staffList;
-        staffList = other.capacity ? new Staff*[other.capacity] : nullptr;
-        capacity = other.capacity;
-        staffCount = other.staffCount;
-        for (unsigned i = 0; i < staffCount; ++i)
-        {
-            staffList[i] = other.staffList[i];
-        }
-    }
-
-    return *this;
-}
-
-const Department &Department::operator=(Department &&other)
-{
-    if (this != &other)
-    {
-        delete [] name;
-        name = other.name;
-        other.name = nullptr;
-
-        delete [] staffList;
-        staffList = other.staffList;
-        staffCount = other.staffCount;
-        capacity = other.capacity;
-
-        other.staffList = nullptr;
-    }
-
-    return *this;
-}
 
 void Department::toOs(std::ostream &os) const
 {
-    os << name << " (" << staffCount << " staff members)";
+    os << name << " (" << this->staffList.size() << " staff members)";
 }
 
 std::ostream &operator<<(std::ostream &os, const Department &dep)
@@ -71,18 +17,16 @@ std::ostream &operator<<(std::ostream &os, const Department &dep)
     return os;
 }
 
-const char *Department::getName() const
+const std::string Department::getName() const
 {
     return name;
 }
 
-bool Department::setName(char *name)
+bool Department::setName(const std::string &name)
 {
-    int len = strlen(name);
-    if (len > 0 && len < 25)
+    if (name.length() > 0 && name.length() < 25)
     {
-        delete [] this->name;
-        this->name = strdup(name);
+        this->name = name;
         return true;
     }
 
@@ -91,12 +35,12 @@ bool Department::setName(char *name)
 
 unsigned Department::getStaffCount() const
 {
-    return staffCount;
+    return this->staffList.size();
 }
 
 Staff *Department::getStaffAt(unsigned index) const
 {
-    if (index >= staffCount)
+    if (index >= staffList.size())
     {
         return nullptr;
     }
@@ -111,19 +55,7 @@ bool Department::addStaff(Staff *staff)
         return false;
     }
 
-    if (staffCount == capacity)
-    {
-        unsigned newCapacity = capacity == 0 ? 4 : capacity * 2;
-        Staff **newList = new Staff*[newCapacity];
-        for (unsigned i = 0; i < staffCount; ++i)
-        {
-            newList[i] = staffList[i];
-        }
-        delete [] staffList;
-        staffList = newList;
-        capacity = newCapacity;
-    }
 
-    staffList[staffCount++] = staff;
+    this->staffList.push_back(staff);
     return true;
 }

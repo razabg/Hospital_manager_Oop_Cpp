@@ -1,4 +1,5 @@
 #include <ostream>
+#include <string>
 #ifndef _STAFF_H
 #define _STAFF_H
 
@@ -7,24 +8,20 @@ class Department;
 class Staff
 {
 protected:
-    char *name;
+    std::string name;
     unsigned workerID;
     Department *department;
     static int idCounter;
 
 public:
-    Staff(char *name, Department &dep);
-    Staff(const Staff &other);
-    Staff(Staff &&other);
-    virtual ~Staff(); // the class became virtual
-    const Staff &operator=(const Staff &other);
-    const Staff &operator=(Staff &&other);
+    Staff(const std::string &name, Department &dep);
+    virtual ~Staff() = default;
 
     friend std::ostream &operator<<(std::ostream &os, const Staff &staffMem);
     virtual void toOs(std::ostream &os) const;
 
-    const char *getName() const;
-    bool setName(char *name);
+    const std::string getName() const;
+    bool setName(const std::string &name);
 
     unsigned getWorkerID() const;
 
