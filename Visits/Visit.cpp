@@ -1,4 +1,4 @@
-#include "Visit.h"
+#include "Visits/Visit.h"
 
 Visit::Visit(const std::string &date, Patient *patient, Department *department, Staff *mainStaff)
     : patient(patient), department(department), mainStaff(mainStaff)

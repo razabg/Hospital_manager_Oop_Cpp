@@ -1,4 +1,4 @@
-#include "Nurse.h"
+#include "Staff/Nurse.h"
 
 Nurse::Nurse(const std::string &name, Department &dep, int years) : Staff(name, dep)
 {

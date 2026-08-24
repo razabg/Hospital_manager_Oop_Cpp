@@ -2,7 +2,7 @@
 #define _SURGERYVISIT_H
 
 #include <ostream>
-#include "Visit.h"
+#include "Visits/Visit.h"
 
 class SurgeryVisit : public Visit
 {

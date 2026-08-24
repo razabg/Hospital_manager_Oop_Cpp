@@ -1,14 +1,14 @@
 #include "Hospital.h"
 #include "Department.h"
-#include "Nurse.h"
-#include "Doctor.h"
-#include "Surgeon.h"
-#include "ResearcherDoctor.h"
-#include "Researcher.h"
-#include "Article.h"
-#include "Visit.h"
-#include "CheckupVisit.h"
-#include "SurgeryVisit.h"
+#include "Staff/Nurse.h"
+#include "Staff/Doctor.h"
+#include "Staff/Surgeon.h"
+#include "Staff/ResearcherDoctor.h"
+#include "Research/Researcher.h"
+#include "Research/Article.h"
+#include "Visits/Visit.h"
+#include "Visits/CheckupVisit.h"
+#include "Visits/SurgeryVisit.h"
 
 Hospital::Hospital(const std::string &name, const std::string &instituteName) : institute(instituteName)
 {

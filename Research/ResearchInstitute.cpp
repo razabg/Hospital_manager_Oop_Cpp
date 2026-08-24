@@ -1,5 +1,5 @@
-#include "ResearchInstitute.h"
-#include "Researcher.h"
+#include "Research/ResearchInstitute.h"
+#include "Research/Researcher.h"
 
 ResearchInstitute::ResearchInstitute(const std::string &name)
 {

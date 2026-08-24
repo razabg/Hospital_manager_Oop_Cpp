@@ -1,4 +1,4 @@
-#include "Researcher.h"
+#include "Research/Researcher.h"
 
 int Researcher::idCounter = 0;
 

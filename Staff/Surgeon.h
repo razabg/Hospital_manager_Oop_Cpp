@@ -2,7 +2,7 @@
 #define _SURGEON_H
 
 #include <ostream>
-#include "Doctor.h"
+#include "Staff/Doctor.h"
 
 class Surgeon : public Doctor
 {

@@ -1,4 +1,4 @@
-#include "Article.h"
+#include "Research/Article.h"
 
 Article::Article(const std::string &title, const std::string &magazineName, const std::string &publicationDate)
 {

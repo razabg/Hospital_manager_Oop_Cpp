@@ -2,8 +2,8 @@
 #define _RESEARCHERDOCTOR_H
 
 #include <ostream>
-#include "Doctor.h"
-#include "Researcher.h"
+#include "Staff/Doctor.h"
+#include "Research/Researcher.h"
 
 class ResearcherDoctor : public Doctor, public Researcher
 {

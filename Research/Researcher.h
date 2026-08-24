@@ -4,7 +4,7 @@
 #include <ostream>
 #include <string>
 #include <vector>
-#include "Article.h"
+#include "Research/Article.h"
 
 class Researcher
 {

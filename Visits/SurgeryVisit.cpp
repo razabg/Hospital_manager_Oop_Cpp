@@ -1,7 +1,7 @@
-#include "SurgeryVisit.h"
+#include "Visits/SurgeryVisit.h"
 #include "Patient.h"
 #include "Department.h"
-#include "Staff.h"
+#include "Staff/Staff.h"
 
 SurgeryVisit::SurgeryVisit(const std::string &date, Patient *patient, Department *department, Staff *mainStaff,
                             int operatingRoomNumber, bool fasting)

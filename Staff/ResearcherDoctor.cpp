@@ -1,4 +1,4 @@
-#include "ResearcherDoctor.h"
+#include "Staff/ResearcherDoctor.h"
 
 ResearcherDoctor::ResearcherDoctor(const std::string &name, Department &dep, const std::string &specialization)
     : Doctor(name, dep, specialization), Researcher(name)

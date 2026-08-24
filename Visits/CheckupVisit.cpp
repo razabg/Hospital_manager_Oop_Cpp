@@ -1,7 +1,7 @@
-#include "CheckupVisit.h"
+#include "Visits/CheckupVisit.h"
 #include "Patient.h"
 #include "Department.h"
-#include "Staff.h"
+#include "Staff/Staff.h"
 
 CheckupVisit::CheckupVisit(const std::string &date, Patient *patient, Department *department, Staff *mainStaff)
     : Visit(date, patient, department, mainStaff)

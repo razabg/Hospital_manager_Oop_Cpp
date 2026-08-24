@@ -1,4 +1,4 @@
-#include "Surgeon.h"
+#include "Staff/Surgeon.h"
 
 Surgeon::Surgeon(const std::string &name, Department &dep, const std::string &specialization, unsigned numberOfSurgeries)
     : Doctor(name, dep, specialization)

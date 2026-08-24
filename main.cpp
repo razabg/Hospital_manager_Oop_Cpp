@@ -2,14 +2,14 @@
 #include <limits>
 #include "Hospital.h"
 #include "Department.h"
-#include "Staff.h"
-#include "Doctor.h"
-#include "Surgeon.h"
-#include "ResearcherDoctor.h"
-#include "Nurse.h"
+#include "Staff/Staff.h"
+#include "Staff/Doctor.h"
+#include "Staff/Surgeon.h"
+#include "Staff/ResearcherDoctor.h"
+#include "Staff/Nurse.h"
 #include "Patient.h"
-#include "Visit.h"
-#include "Researcher.h"
+#include "Visits/Visit.h"
+#include "Research/Researcher.h"
 
 static std::string readLine(const std::string &prompt)
 {

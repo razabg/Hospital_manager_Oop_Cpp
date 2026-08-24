@@ -1,4 +1,4 @@
-#include "Staff.h"
+#include "Staff/Staff.h"
 
 Staff::Staff(const std::string &name, Department &dep) : workerID(++idCounter), department(&dep)
 {

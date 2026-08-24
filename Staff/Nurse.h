@@ -3,7 +3,7 @@
 #define _NURSE_H
 
 #include <ostream>
-#include "Staff.h"
+#include "Staff/Staff.h"
 
 class Nurse : public Staff
 {

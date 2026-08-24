@@ -2,7 +2,7 @@
 #define _CHECKUPVISIT_H
 
 #include <ostream>
-#include "Visit.h"
+#include "Visits/Visit.h"
 
 class CheckupVisit : public Visit
 {
